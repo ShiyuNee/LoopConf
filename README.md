@@ -24,9 +24,7 @@
 
 ## 🚀 Quick start
 
-### 1. Set up the environment
-
-Use **Linux, Python 3.12 and NVIDIA GPUs**. Start in a fresh workspace and run every command from the **parent directory** of `LoopConf/`. The runner expects `data/` and `models/` alongside the repository.
+Use Linux with NVIDIA GPUs and Python 3.12. Run all commands from the **parent directory** of `LoopConf/`.
 
 ```bash
 git clone https://github.com/ShiyuNee/LoopConf.git
@@ -35,59 +33,42 @@ source .venv/bin/activate
 python -m pip install vllm==0.35.0 pyarrow==27.0.0 huggingface_hub==2.8.0
 ```
 
-These are suggested versions for [vLLM](https://pypi.org/project/vllm/0.35.0/) inference. Full GPU reproduction with this environment is unverified.
-
-### 2. Download the data and checkpoints
-
-Accept the [HLE Diamond access terms](https://huggingface.co/datasets/cais/hle-diamond) first. Sign in below with the same Hugging Face account.
-
 <details>
-<summary><b>📦 Download all six benchmarks</b> · 3,926 questions</summary>
+<summary><b>📦 Download datasets and models</b></summary>
 
-If you use a SOCKS proxy, run `python -m pip install socksio` before signing in.
+Accept the [HLE Diamond access terms](https://huggingface.co/datasets/cais/hle-diamond) before signing in.
 
 ```bash
 hf auth login
 
-# HLE-K and HLE-R share one test file.
 hf download cais/hle-diamond data/test-00000-of-00001.parquet \
   --repo-type dataset --local-dir .
 mv data/test-00000-of-00001.parquet data/hle.parquet
 
-# Natural Questions and HotpotQA
 hf download Trustworthy-Information-Access/HonestyBench \
   QAPairs/nq/test.jsonl QAPairs/hq/dev.jsonl --repo-type dataset --local-dir data
 
-# SimpleQA Verified and GPQA Diamond
 hf download google/simpleqa-verified simpleqa_verified.csv \
   --repo-type dataset --local-dir data
 curl -fL https://openaipublic.blob.core.windows.net/simple-evals/gpqa_diamond.csv \
   -o data/gpqa_diamond.csv
-```
 
-Keep the original row order. [Data preparation](data.py) uses seed 42 for sampling and option order and splits text-only HLE questions by partition.
-
-</details>
-
-The [VarLoop](https://huggingface.co/thinkingmachines/TML-d24-varloop-research) and [judge](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) weights total about **530 GB on disk**. Allow extra space for caches and outputs. The models run sequentially. The judge offloads its Engram tables to host RAM.
-
-```bash
 hf download thinkingmachines/TML-d24-varloop-research --local-dir models/varloop
 hf download deepseek-ai/DeepSeek-V4.1-Flash-1017 --local-dir models/judge
 ```
 
-### 3. Run the experiment
+</details>
+
+**Run VarLoop** across all 12 settings.
 
 ```bash
 python LoopConf/run.py
 ```
 
-VarLoop runs **12 settings** across four depths (1, 2, 3, 5) and three efforts (`low`, `high`, `xhigh`). Tensor parallelism defaults to two GPUs per model. To use two GPUs for VarLoop and eight for the judge, append `--tp 2 --judge-tp 8`.
+Use `--tp` and `--judge-tp` to adjust GPU allocation.
 
 <details>
 <summary><b>Run Qwen and GPT-OSS baselines</b></summary>
-
-Reuse the data and judge above. Run only the pair of commands for the model you want.
 
 ```bash
 hf download Qwen/Qwen3.6-35B-A3B --local-dir models/qwen
@@ -101,8 +82,6 @@ hf download openai/gpt-oss-120b --local-dir models/gpt120 \
   --exclude 'original/*' --exclude 'metal/*'
 python LoopConf/run.py --model gpt120
 ```
-
-Qwen runs with thinking off and on. Each GPT-OSS model runs at low, medium and high effort.
 
 </details>
 
