@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="452" viewBox="0 0 1040 452" role="img" aria-labelledby="title desc">
+  <title id="title">Change in VarLoop calibration error before answering</title>
+  <desc id="desc">Compared with one loop at low effort, five loops reduce expected calibration error on all six benchmarks. Raising effort to xhigh at one loop reduces it on two. Values in percentage points from Tables 2 and 3.</desc>
+  <rect width="1040" height="452" rx="18" fill="#f4f7fc"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#162c47">
+    <text x="34" y="44" text-anchor="start" font-size="29" font-weight="700" fill="#162c47">Calibration before answering</text>
+    <text x="34" y="77" text-anchor="start" font-size="19" font-weight="400" fill="#455d74">Change in expected calibration error (percentage points)</text>
+    <rect x="755" y="28" width="24" height="12" rx="3" fill="#2458bf"/>
+    <text x="790" y="41" text-anchor="start" font-size="20" font-weight="600" fill="#2458bf">5 loops · low effort</text>
+    <rect x="755" y="59" width="24" height="12" rx="3" fill="#b94b19"/>
+    <text x="790" y="72" text-anchor="start" font-size="20" font-weight="600" fill="#b94b19">1 loop · xhigh effort</text>
+    <rect x="250.0" y="125" width="1" height="291" rx="0" fill="#d7e0eb"/>
+    <text x="250.0" y="114" text-anchor="middle" font-size="17" font-weight="500" fill="#455d74">−15</text>
+    <rect x="430.0" y="125" width="1" height="291" rx="0" fill="#d7e0eb"/>
+    <text x="430.0" y="114" text-anchor="middle" font-size="17" font-weight="500" fill="#455d74">−10</text>
+    <rect x="610.0" y="125" width="1" height="291" rx="0" fill="#d7e0eb"/>
+    <text x="610.0" y="114" text-anchor="middle" font-size="17" font-weight="500" fill="#455d74">−5</text>
+    <rect x="790.0" y="125" width="2" height="291" rx="0" fill="#8ca1b9"/>
+    <text x="790.0" y="114" text-anchor="middle" font-size="17" font-weight="500" fill="#455d74">0</text>
+    <rect x="970.0" y="125" width="1" height="291" rx="0" fill="#d7e0eb"/>
+    <text x="970.0" y="114" text-anchor="middle" font-size="17" font-weight="500" fill="#455d74">+5</text>
+    <text x="34" y="157" text-anchor="start" font-size="21" font-weight="600" fill="#162c47">SimpleQA</text>
+    <rect x="649.6" y="134" width="140.39999999999998" height="12" rx="3" fill="#2458bf"/>
+    <text x="639.6" y="146" text-anchor="end" font-size="18" font-weight="700" fill="#2458bf">−3.9</text>
+    <rect x="790" y="154" width="7.2000000000000455" height="12" rx="3" fill="#b94b19"/>
+    <text x="807.2" y="166" text-anchor="start" font-size="18" font-weight="700" fill="#b94b19">+0.2</text>
+    <text x="34" y="205" text-anchor="start" font-size="21" font-weight="600" fill="#162c47">NQ</text>
+    <rect x="574.0" y="182" width="216.0" height="12" rx="3" fill="#2458bf"/>
+    <text x="564.0" y="194" text-anchor="end" font-size="18" font-weight="700" fill="#2458bf">−6.0</text>
+    <rect x="739.6" y="202" width="50.39999999999998" height="12" rx="3" fill="#b94b19"/>
+    <text x="729.6" y="214" text-anchor="end" font-size="18" font-weight="700" fill="#b94b19">−1.4</text>
+    <text x="34" y="253" text-anchor="start" font-size="21" font-weight="600" fill="#162c47">HotpotQA</text>
+    <rect x="638.8" y="230" width="151.20000000000005" height="12" rx="3" fill="#2458bf"/>
+    <text x="628.8" y="242" text-anchor="end" font-size="18" font-weight="700" fill="#2458bf">−4.2</text>
+    <text x="800.0" y="262" text-anchor="start" font-size="18" font-weight="700" fill="#b94b19">0.0</text>
+    <text x="34" y="301" text-anchor="start" font-size="21" font-weight="600" fill="#162c47">HLE-K</text>
+    <rect x="556.0" y="278" width="234.0" height="12" rx="3" fill="#2458bf"/>
+    <text x="546.0" y="290" text-anchor="end" font-size="18" font-weight="700" fill="#2458bf">−6.5</text>
+    <rect x="790" y="298" width="126.0" height="12" rx="3" fill="#b94b19"/>
+    <text x="926.0" y="310" text-anchor="start" font-size="18" font-weight="700" fill="#b94b19">+3.5</text>
+    <text x="34" y="349" text-anchor="start" font-size="21" font-weight="600" fill="#162c47">GPQA</text>
+    <rect x="268.0" y="326" width="522.0" height="12" rx="3" fill="#2458bf"/>
+    <text x="258.0" y="338" text-anchor="end" font-size="18" font-weight="700" fill="#2458bf">−14.5</text>
+    <rect x="761.2" y="346" width="28.799999999999955" height="12" rx="3" fill="#b94b19"/>
+    <text x="751.2" y="358" text-anchor="end" font-size="18" font-weight="700" fill="#b94b19">−0.8</text>
+    <text x="34" y="397" text-anchor="start" font-size="21" font-weight="600" fill="#162c47">HLE-R</text>
+    <rect x="397.59999999999997" y="374" width="392.40000000000003" height="12" rx="3" fill="#2458bf"/>
+    <text x="387.59999999999997" y="386" text-anchor="end" font-size="18" font-weight="700" fill="#2458bf">−10.9</text>
+    <rect x="790" y="394" width="82.79999999999995" height="12" rx="3" fill="#b94b19"/>
+    <text x="882.8" y="406" text-anchor="start" font-size="18" font-weight="700" fill="#b94b19">+2.3</text>
+    <text x="34" y="437" text-anchor="start" font-size="17" font-weight="500" fill="#455d74">Baseline: 1 loop at low effort</text>
+    <text x="1000" y="437" text-anchor="end" font-size="17" font-weight="600" fill="#455d74">← Lower error is better</text>
+  </g>
+</svg>
