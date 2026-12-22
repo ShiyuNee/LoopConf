@@ -8,18 +8,19 @@
 
 [Key findings](#-key-findings) · [Quick start](#-quick-start) · [Evaluation](#-evaluation) · [Outputs](#-outputs)
 
+<img src="assets/figure1.png" width="100%" alt="Figure 1. Confidence for correct and incorrect answers on SimpleQA and GPQA, and how ECE and AUROC vary with estimated decoding cost.">
+
+<sub><b>Figure 1.</b> Query-level self-assessment on SimpleQA and GPQA. Changes in confidence and relative costs use one loop at low effort as the baseline.</sub>
+
 </div>
 
 ## 💡 Key findings
 
 **LoopConf** compares deeper recurrence with longer explicit reasoning in VarLoop. Across six benchmarks, we test how well the model estimates its chance of being correct before and after answering.
 
-<img src="assets/calibration.svg" width="100%" alt="Five loops at low effort reduce query-level calibration error on all six benchmarks. Raising effort to xhigh at one loop reduces it on two, leaves it unchanged on one, and increases it on three.">
-
-<sub>Changes are computed from the rounded values in Tables 2 and 3 of the paper.</sub>
-
-- **Five loops improved calibration on all six benchmarks.** On GPQA Diamond, going from one to five loops reduced expected calibration error (ECE) by **14.5 points**. Raising effort to `xhigh` at one loop reduced it by **0.8 points**.
-- **Most of the gain comes early.** At low effort, a second loop cut mean query-level ECE by **6.3 points** across six benchmarks for **8.6%** more estimated decoding cost.
+- **Deeper recurrence mainly lowered confidence in wrong answers.** At low effort, moving from one to five loops improved calibration on all six benchmarks.
+- **More explicit reasoning can raise confidence even when the model is wrong.** On GPQA, raising effort from `low` to `xhigh` at one loop increased confidence in incorrect answers by **6.0 points**.
+- **Most of the calibration gain came early.** At low effort, a second loop cut mean query-level expected calibration error (ECE) by **6.3 points** for **8.6%** more estimated decoding cost.
 
 ## 🚀 Quick start
 
