@@ -2,6 +2,9 @@
 
 # Looping Can Improve LLM Self-Assessment
 
+[![Paper on arXiv](https://img.shields.io/badge/Paper-arXiv-b5212f.svg?logo=arxiv)](https://arxiv.org/abs/2612.36998)
+[![Hugging Face Paper 2612.36998](https://img.shields.io/badge/%F0%9F%A4%97%20Paper-2612.36998-ffc107.svg)](https://huggingface.co/papers/2612.36998)
+
 **Shiyu Ni** · **Minghao Tang** · **Sunhao Dai** · **Jiafeng Guo** · **Keping Bi**
 
 *Does deeper recurrence help a model recognize when it is wrong?*
