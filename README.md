@@ -31,7 +31,7 @@
 - CUDA 13.x with a [compatible NVIDIA driver](https://docs.nvidia.com/deploy/cuda-compatibility/latest/minor-version-compatibility.html)
 - vLLM 0.35.0
 
-The [default vLLM 0.35.0 wheel](https://github.com/vllm-project/vllm/releases/tag/v0.35.0) uses CUDA 13.2. PyTorch is installed automatically with vLLM. If you use another vLLM version, make sure it supports [VarLoop (Inkling 2)](https://huggingface.co/thinkingmachines/TML-d24-varloop-research) and the DeepSeek V4.1 judge.
+The [default vLLM 0.35.0 wheel](https://github.com/vllm-project/vllm/releases/tag/v0.35.0) uses CUDA 13.2. PyTorch is installed automatically with vLLM. If you use another vLLM version, make sure it supports VarLoop (Inkling 2) and the DeepSeek V4.1 judge.
 
 ### Installation
 
@@ -41,13 +41,19 @@ Run all commands from the **parent directory** of `LoopConf/`.
 git clone https://github.com/ShiyuNee/LoopConf.git
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install vllm==0.35.0 pyarrow==27.0.0 huggingface_hub==2.8.0
+python -m pip install vllm==0.35.0 pyarrow huggingface_hub
 ```
 
-<details>
-<summary><b>📦 Download datasets and models</b></summary>
+### Datasets and models
 
-Accept the [HLE Diamond access terms](https://huggingface.co/datasets/cais/hle-diamond) before signing in.
+**Datasets** · [SimpleQA Verified](https://huggingface.co/datasets/google/simpleqa-verified) · [Natural Questions](https://huggingface.co/datasets/Trustworthy-Information-Access/HonestyBench/blob/main/QAPairs/nq/test.jsonl) · [HotpotQA](https://huggingface.co/datasets/Trustworthy-Information-Access/HonestyBench/blob/main/QAPairs/hq/dev.jsonl) · [GPQA Diamond](https://openaipublic.blob.core.windows.net/simple-evals/gpqa_diamond.csv) · [HLE Diamond (HLE-K & HLE-R)](https://huggingface.co/datasets/cais/hle-diamond)
+
+**Models** · [VarLoop](https://huggingface.co/thinkingmachines/TML-d24-varloop-research) · [Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) · [GPT-OSS-20B](https://huggingface.co/openai/gpt-oss-20b) · [GPT-OSS-120B](https://huggingface.co/openai/gpt-oss-120b)
+
+<details>
+<summary><b>📦 Download commands</b></summary>
+
+Accept the HLE Diamond access terms before signing in.
 
 ```bash
 hf auth login
