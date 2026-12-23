@@ -24,7 +24,18 @@
 
 ## 🚀 Quick start
 
-Use Linux with NVIDIA GPUs and Python 3.12. Run all commands from the **parent directory** of `LoopConf/`.
+### Requirements
+
+- Linux with NVIDIA GPUs
+- Python 3.12
+- CUDA 13.x with a [compatible NVIDIA driver](https://docs.nvidia.com/deploy/cuda-compatibility/latest/minor-version-compatibility.html)
+- vLLM 0.35.0
+
+The [default vLLM 0.35.0 wheel](https://github.com/vllm-project/vllm/releases/tag/v0.35.0) uses CUDA 13.2. PyTorch is installed automatically with vLLM. If you use another vLLM version, make sure it supports [VarLoop (Inkling 2)](https://huggingface.co/thinkingmachines/TML-d24-varloop-research) and the DeepSeek V4.1 judge.
+
+### Installation
+
+Run all commands from the **parent directory** of `LoopConf/`.
 
 ```bash
 git clone https://github.com/ShiyuNee/LoopConf.git
@@ -59,13 +70,13 @@ hf download deepseek-ai/DeepSeek-V4.1-Flash-1017 --local-dir models/judge
 
 </details>
 
-**Run VarLoop** across all 12 settings.
+### Run VarLoop
 
 ```bash
 python LoopConf/run.py
 ```
 
-Use `--tp` and `--judge-tp` to adjust GPU allocation.
+The default run covers all 12 settings. Use `--tp` and `--judge-tp` to adjust GPU allocation.
 
 <details>
 <summary><b>Run Qwen and GPT-OSS baselines</b></summary>
